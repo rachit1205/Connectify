@@ -1,0 +1,38 @@
+# Node dependencies and caches
+**/node_modules/
+**/.npm/
+**/.vite/
+**/.pnpm-store/
+
+# Environment files and secrets
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Generated build, deployment, and test output
+**/dist/
+**/build/
+**/coverage/
+**/.nyc_output/
+frontend/.vercel/
+frontend/.netlify/
+
+# Logs and process files
+*.log
+npm-debug.log*
+yarn-debug.log*
+lerna-debug.log*
+pnpm-debug.log*
+*.pid
+*.pid.lock
+
+# Local editor and operating system files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
