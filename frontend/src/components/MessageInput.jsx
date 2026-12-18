@@ -139,11 +139,11 @@ function MessageInput({ conversationId }) {
     return (
         <form
             onSubmit={handleSend}
-            className="relative flex items-center gap-3 border-t border-gray-800 bg-[#111] p-4"
+            className="chat-composer relative flex items-center gap-3 border-t border-gray-800 bg-[#111] p-4"
         >
 
             {selectedFile && previewUrl && (
-                <div className="absolute bottom-20 left-4 rounded-xl border border-gray-700 bg-[#222] p-2">
+                <div className="chat-media-preview absolute bottom-20 left-4 rounded-xl border border-gray-700 bg-[#222] p-2">
                     {selectedFile.type.startsWith("image/") ? (
                         <img
                             src={previewUrl}
@@ -171,13 +171,13 @@ function MessageInput({ conversationId }) {
             <button
                 type="button"
                 onClick={() => fileInputRef.current.click()}
-                className="rounded-full bg-gray-700 p-3 text-white hover:bg-gray-600"
+                className="chat-attach-button rounded-full bg-gray-700 p-3 text-white hover:bg-gray-600"
             >
                 <Paperclip size={20} />
             </button>
 
             {selectedFile && (
-                <div className="flex items-center gap-2">
+                <div className="chat-file-actions flex items-center gap-2">
                     <span className="max-w-28 truncate text-xs text-gray-300">
                         {selectedFile.name}
                     </span>
@@ -210,13 +210,13 @@ function MessageInput({ conversationId }) {
                 value={text}
                 onChange={handleChange}
                 placeholder="Type a message..."
-                className="flex-1 rounded-full border border-gray-700 bg-[#222] px-5 py-3 text-white outline-none focus:border-blue-500"
+                className="chat-text-input flex-1 rounded-full border border-gray-700 bg-[#222] px-5 py-3 text-white outline-none focus:border-blue-500"
             />
 
             <button
                 type="submit"
                 disabled={!text.trim()}
-                className="rounded-full bg-blue-600 p-3 text-white hover:bg-blue-700 disabled:opacity-50"
+                className="chat-send-button rounded-full bg-blue-600 p-3 text-white hover:bg-blue-700 disabled:opacity-50"
             >
                 <Send size={20} />
             </button>

@@ -2,9 +2,9 @@ function ChatHeader({ participant }) {
     if (!participant) return null;
 
     return (
-        <header className="flex items-center gap-3 border-b border-gray-800 bg-[#111] p-4">
+        <header className="chat-header flex items-center gap-3 border-b border-gray-800 bg-[#111] p-4">
 
-            <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-blue-600 text-lg font-bold text-white">
+            <div className="chat-avatar flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-blue-600 text-lg font-bold text-white">
 
                 {participant.profilePicture?.url ? (
                     <img

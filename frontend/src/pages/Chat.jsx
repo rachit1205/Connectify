@@ -5,7 +5,7 @@ import MessageList from "../components/MessageList";
 import MessageInput from "../components/MessageInput";
 import { useState, useEffect } from "react";
 import socket from "../services/socket.service";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MessagesSquare } from "lucide-react";
 
 import { useLocation } from "react-router-dom";
 
@@ -96,7 +96,7 @@ function Chat() {
            <div
                 className={`${showChat ? "hidden" : "flex"} md:flex w-full md:w-80 shrink-0`}
             >
-                <ConversationList
+                    <ConversationList
                     onSelectConversation={handleSelectConversation}
                     selectedConversationId={selectedConversation?._id}
                 />
@@ -104,7 +104,7 @@ function Chat() {
 
             {/* Right Chat Area */}
             <section
-                className={`${showChat ? "flex" : "hidden"} md:flex flex-1 flex-col bg-[#0a0a0a]`}
+                className={`chat-panel ${showChat ? "flex" : "hidden"} md:flex flex-1 flex-col bg-[#0a0a0a]`}
             >
 
                 {selectedConversation ? (
@@ -112,7 +112,7 @@ function Chat() {
 
                         <button
                             onClick={() => setShowChat(false)}
-                            className="flex items-center gap-2 border-b border-gray-800 bg-[#111] p-3 text-white md:hidden"
+                            className="chat-back-button flex items-center gap-2 border-b border-gray-800 bg-[#111] p-3 text-white md:hidden"
                         >
                             <ArrowLeft size={20} />
                             <span>Back to Messages</span>
@@ -127,7 +127,7 @@ function Chat() {
                         />
 
                         {socketError && (
-                            <div className="mx-4 mb-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-400">
+                            <div className="chat-error mx-4 mb-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-400">
                                 {socketError}
                                 <button
                                     onClick={() => setSocketError("")}
@@ -139,7 +139,7 @@ function Chat() {
                         )}
 
                         {isOtherUserTyping && (
-                            <div className="px-5 py-2 text-sm text-blue-400">
+                            <div className="chat-typing px-5 py-2 text-sm text-blue-400">
                                 typing...
                             </div>
                         )}
@@ -150,14 +150,17 @@ function Chat() {
                         />
                     </>
                 ) : (
-                    <div className="flex flex-1 items-center justify-center">
+                    <div className="chat-empty flex flex-1 items-center justify-center">
                         <div className="text-center">
+                            <span className="chat-empty-icon">
+                                <MessagesSquare size={27} strokeWidth={1.8} />
+                            </span>
                             <h2 className="text-xl font-bold text-white">
                                 Your Messages
                             </h2>
 
                             <p className="mt-2 text-gray-400">
-                                Select a conversation to start chatting.
+                                Choose a conversation to continue.
                             </p>
                         </div>
                     </div>

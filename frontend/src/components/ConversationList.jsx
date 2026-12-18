@@ -129,11 +129,12 @@ function ConversationList({
     }
 
     return (
-       <section className="flex h-full w-full flex-col border-r border-gray-800 bg-[#111] md:w-80">
-            <div className="border-b border-gray-800 p-5">
+       <section className="conversation-list flex h-full w-full flex-col border-r border-gray-800 bg-[#111] md:w-80">
+            <div className="conversation-list-header border-b border-gray-800 p-5">
                 <h2 className="text-xl font-bold text-white">
                     Messages
                 </h2>
+                <p>Inbox</p>
             </div>
 
             <div className="min-h-0 flex-1 overflow-y-auto">
@@ -158,14 +159,14 @@ function ConversationList({
                                 onClick={() =>
                                     onSelectConversation(conversation)
                                 }
-                                className={`flex w-full items-center gap-3 border-b border-gray-800 p-4 text-left transition ${
+                                className={`conversation-item flex w-full items-center gap-3 border-b border-gray-800 p-4 text-left transition ${
                                     isSelected
-                                        ? "bg-blue-950"
+                                    ? "conversation-item-selected bg-blue-950"
                                         : "hover:bg-[#1c1c1c]"
                                 }`}
                             >
 
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-600 text-lg font-bold text-white">
+                                <div className="conversation-avatar flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-600 text-lg font-bold text-white">
 
                                     {person.profilePicture?.url ? (
                                         <img

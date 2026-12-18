@@ -179,7 +179,7 @@ function MessageList({ conversationId }) {
     }
 
     return (
-        <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
+        <div className="message-list flex flex-1 flex-col gap-3 overflow-y-auto p-5">
 
             {messages.length === 0 ? (
                 <p className="m-auto text-center text-gray-400">
@@ -195,17 +195,17 @@ function MessageList({ conversationId }) {
                     return (
                         <div
                             key={message._id}
-                            className={`flex ${
+                            className={`message-row flex ${
                                 isOwnMessage
                                     ? "justify-end"
                                     : "justify-start"
                             }`}
                         >
                             <div
-                                className={`max-w-[75%] rounded-2xl px-4 py-3 ${
+                                className={`message-bubble max-w-[75%] rounded-2xl px-4 py-3 ${
                                     isOwnMessage
-                                        ? "bg-blue-600 text-white"
-                                        : "bg-[#222] text-white"
+                                        ? "message-bubble-own bg-blue-600 text-white"
+                                        : "message-bubble-other bg-[#222] text-white"
                                 }`}
                             >
 
