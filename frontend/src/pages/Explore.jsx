@@ -1,11 +1,24 @@
 import { useState, useEffect } from "react";
 import { exploreUsers } from "../services/user.service";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { Bookmark, LogOut } from "lucide-react";
+import useAuth from "../hooks/useAuth";
 
 function Explore() {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const { logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        try {
+            await logout();
+            navigate("/login");
+        } catch (error) {
+            console.error("Logout failed:", error);
+        }
+    };
 
     useEffect(() => {
         const fetchUsers = async () => {
@@ -28,16 +41,23 @@ function Explore() {
         fetchUsers();
     }, []);
 
-    if (loading) {
-        return <p className="py-10 text-center text-gray-400">Loading users...</p>;
-    }
-
-    if (error) {
-        return <p className="py-10 text-center text-red-500">{error}</p>;
-    }
-
     return (
-        <section className="mx-auto w-full max-w-3xl px-4 py-10">
+        <section className="explore-page mx-auto w-full max-w-3xl px-4 py-10">
+            <div className="explore-page-actions">
+                <Link to="/saved" className="explore-page-action">
+                    <Bookmark size={18} />
+                    <span>Saved</span>
+                </Link>
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="explore-page-action"
+                >
+                    <LogOut size={18} />
+                    <span>Log out</span>
+                </button>
+            </div>
+
             <h1 className="mb-2 text-2xl font-bold text-white">
                 Explore People
             </h1>
@@ -46,7 +66,11 @@ function Explore() {
                 Discover and connect with new people.
             </p>
 
-            {users.length === 0 ? (
+            {loading ? (
+                <p className="py-10 text-center text-gray-400">Loading users...</p>
+            ) : error ? (
+                <p className="py-10 text-center text-red-500">{error}</p>
+            ) : users.length === 0 ? (
                 <p className="py-10 text-center text-gray-400">
                     No other users found.
                 </p>

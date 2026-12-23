@@ -164,17 +164,17 @@ function MessageList({ conversationId }) {
 
     if (loading) {
         return (
-            <p className="p-5 text-center text-gray-400">
-                Loading messages...
-            </p>
+            <div className="message-list flex flex-1 flex-col items-center justify-center overflow-y-auto p-5">
+                <p className="text-center text-gray-400">Loading messages...</p>
+            </div>
         );
     }
 
     if (error) {
         return (
-            <p className="p-5 text-center text-red-400">
-                {error}
-            </p>
+            <div className="message-list flex flex-1 flex-col items-center justify-center overflow-y-auto p-5">
+                <p className="text-center text-red-400">{error}</p>
+            </div>
         );
     }
 

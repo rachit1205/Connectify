@@ -3,6 +3,8 @@ import { getFeed } from "../services/post.service";
 import PostCard from "../components/PostCard";
 import CreatePost from "./CreatePost";
 import socket from "../services/socket.service";
+import { Bell } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function Feed() {
     const [posts, setPosts] = useState([]);
@@ -79,51 +81,57 @@ function Feed() {
         };
     }, []);
 
-    if (loading) {
-        return (
-            <p className="py-10 text-center text-gray-400">
-                Loading posts...
-            </p>
-        );
-    }
-
-    if (error) {
-        return (
-            <p className="py-10 text-center text-red-500">
-                {error}
-            </p>
-        );
-    }
-
     return (
         <section className="feed-page mx-auto w-full max-w-2xl px-4 py-8">
 
-            <div className="feed-heading mb-8">
-                <h2 className="text-2xl font-bold text-white">
-                    Home Feed
-                </h2>
+            <div className="feed-heading mb-8 flex items-start justify-between gap-4">
+                <div>
+                    <h2 className="text-2xl font-bold text-white">
+                        Home Feed
+                    </h2>
 
-                <p className="mt-1 text-sm text-gray-400">
-                    See what's happening in your community.
-                </p>
+                    <p className="mt-1 text-sm text-gray-400">
+                        See what's happening in your community.
+                    </p>
+                </div>
+                <Link
+                    to="/notifications"
+                    className="home-notification-button"
+                    aria-label="Notifications"
+                    title="Notifications"
+                >
+                    <Bell size={21} strokeWidth={2} />
+                </Link>
             </div>
 
-            <CreatePost onPostCreated={handlePostCreated} />
-
-            {posts.length === 0 ? (
+            {loading ? (
                 <p className="py-10 text-center text-gray-400">
-                    No posts available.
+                    Loading posts...
+                </p>
+            ) : error ? (
+                <p className="py-10 text-center text-red-500">
+                    {error}
                 </p>
             ) : (
-                <div className="flex flex-col gap-6">
-                    {posts.map((post) => (
-                        <PostCard
-                            key={post._id}
-                            post={post}
-                            onPostDeleted={handlePostDeleted}
-                        />
-                    ))}
-                </div>
+                <>
+                    <CreatePost onPostCreated={handlePostCreated} />
+
+                    {posts.length === 0 ? (
+                        <p className="py-10 text-center text-gray-400">
+                            No posts available.
+                        </p>
+                    ) : (
+                        <div className="flex flex-col gap-6">
+                            {posts.map((post) => (
+                                <PostCard
+                                    key={post._id}
+                                    post={post}
+                                    onPostDeleted={handlePostDeleted}
+                                />
+                            ))}
+                        </div>
+                    )}
+                </>
             )}
 
         </section>
