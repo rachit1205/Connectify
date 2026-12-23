@@ -8,6 +8,8 @@ Run the frontend with `npm run dev` and open `http://<computer-LAN-IP>:5173` on 
 
 For router port forwarding, forward both frontend port `5173` and backend port `5000` to the computer. Set `CLIENT_URLS` in `backend/.env` to the frontend origin, for example `http://<public-host>:5173`. If the public API port is not `5000`, set `VITE_API_URL` in `frontend/.env.local`, for example `http://<public-host>:<public-api-port>/api`, then restart Vite.
 
+For the Vercel production deployment, `vercel.json` proxies `/api/*` and `/socket.io/*` to the backend so authentication cookies stay on the frontend's first-party domain. Update those rewrite destinations if the production backend host changes.
+
 Do not expose an unauthenticated development server or plain-HTTP login to the public internet; use HTTPS and a production deployment for public access.
 
 Currently, two official plugins are available:
