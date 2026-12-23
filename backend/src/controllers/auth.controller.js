@@ -3,6 +3,16 @@ const bcrypt = require("bcryptjs");
 
 const generateToken = require("../utils/generateToken")
 
+const setAuthCookie = (res, token) => {
+    res.cookie("accessToken", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        maxAge: 30 * 24 * 60 * 60 * 1000,
+        path: "/"
+    });
+};
+
 const loginUser = async(req,res)=>{
     try{
         const{email, password} = req.body;
@@ -32,16 +42,7 @@ const loginUser = async(req,res)=>{
         }
 
         const token = generateToken(user._id);
-
-        res.cookie("accessToken", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-            path: "/"
-        });
-
-
+        setAuthCookie(res, token);
 
         res.status(200).json({
             success: true,
@@ -151,6 +152,8 @@ const getCurrentUser = async (req, res)=>{
                 message: "user not found"
             })
         }
+
+        setAuthCookie(res, generateToken(user._id));
 
         return res.status(200).json({
             success: true,
