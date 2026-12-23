@@ -3,6 +3,7 @@ import { apiOrigin } from "./api";
 
 const socket = io(apiOrigin, {
     withCredentials: true,
+    addTrailingSlash: false,
     autoConnect: false
 });
 
